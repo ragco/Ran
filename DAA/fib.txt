@@ -1,0 +1,43 @@
+// Problem Statement: Develop a program in C++ to create a Fibonacci Series.
+
+#include<iostream>
+using namespace std;
+//without recursion
+/*
+int main(){
+    int fib1 = 0, fib2 = 1,fibn,n;
+    cout<<"Enter the number of elements : ";
+    cin>>n;
+    cout<<fib1 << " "<<fib2<<" ";
+
+    for(int i = 3; i<= n; i++){
+        fibn = fib1+fib2;
+        cout<<fibn << " ";
+        fib1 = fib2;
+        fib2 = fibn;
+    }
+    cout<<endl;
+    return 0; 
+}
+*/
+
+// WITH RECURSION
+void printFibSeries(int n){
+    static int n1=0,n2=1,n3;
+    if(n>0){
+        n3=  n1+n2;
+        cout<<n3<<" ";
+        n1 = n2;
+        n2 = n3;
+        printFibSeries(n-1);
+    }
+}
+int main(){
+    int n;
+    cout<<"Enter the no. of elements : ";
+    cin>>n;
+    cout<<"Fibonnaci series : ";
+    cout<<"0 "<<"1 ";
+    printFibSeries(n-2);
+    cout<<endl;
+}
